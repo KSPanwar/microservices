@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://order-postgres:5432/orderdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.example.orderservice: INFO
+
+    org.springframework.web: INFO
+
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: OFF
+
+    org.hibernate: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+  endpoint:
+    health:
+      show-details: always
+services:
+  product:
+    url: http://product-service:8081
+  inventory:
+    url: http://inventory-service:8082
