@@ -24,6 +24,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final RestClient restClient;
     private final ServiceProperties serviceProperties;
+    private final ProductCacheService productCacheService;
 
 
     public OrderResponse createOrder(CreateOrderRequest request) {
@@ -31,22 +32,18 @@ public class OrderService {
         log.info("Creating order for customerId={}, productName={}",
                 request.customerId(), request.productName());
 
-        ProductResponse productResponse = restClient
-                .get()
-                .uri(serviceProperties.getProduct().getUrl() + "/products/{productName}",request.productName())
-                .retrieve()
-                .body(ProductResponse.class);
+        UUID productID = productCacheService.getProduct(request.productName());
 
         InventoryResponse inventoryResponse = restClient
                 .put()
-                .uri(serviceProperties.getInventory().getUrl() + "/inventory/{productId}",productResponse.productId())
+                .uri(serviceProperties.getInventory().getUrl() + "/inventory/{productId}",productID)
                 .body(new InventoryDto(
-                        productResponse.productId(),
+                        productID,
                         request.quantity()
                 ))
                 .retrieve()
                 .body(InventoryResponse.class);
-        Order order = Order.create(request.customerId(),productResponse.productId(),request.quantity());
+        Order order = Order.create(request.customerId(),productID,request.quantity());
 
         Order savedOrder = orderRepository.save(order);
         log.info("Order created successfully. orderId={}", savedOrder.getOrderId());

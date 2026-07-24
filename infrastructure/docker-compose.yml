@@ -103,6 +103,15 @@ services:
       - "3000:3000"
     depends_on:
       - loki
+    volumes:
+      - grafana-data:/var/lib/grafana
+  
+  redis:
+    image: redis:7-alpine
+    container_name: microservices-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
 
   prometheus:
     image: prom/prometheus:latest
@@ -120,3 +129,4 @@ volumes:
   order_postgres_data:
   product_postgres_data:
   inventory_postgres_data:
+  grafana-data:
