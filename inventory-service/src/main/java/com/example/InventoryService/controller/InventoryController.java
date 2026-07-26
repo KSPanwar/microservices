@@ -2,6 +2,7 @@ package com.example.InventoryService.controller;
 
 import com.example.InventoryService.dto.InventoryDto;
 import com.example.InventoryService.dto.InventoryResponse;
+import com.example.InventoryService.dto.InventoryUpdateDto;
 import com.example.InventoryService.service.InventoryService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -35,8 +36,8 @@ public class InventoryController {
     }
 
     @PutMapping ("/{productId}")
-    public ResponseEntity<InventoryResponse> updateInventory(@Valid @RequestBody InventoryDto inventoryDto){
-        InventoryResponse inventoryResponse = inventoryService.updateInventory(inventoryDto);
+    public ResponseEntity<InventoryResponse> updateInventory(@Valid @RequestBody InventoryUpdateDto inventoryUpdateDto){
+        InventoryResponse inventoryResponse = inventoryService.updateInventory(inventoryUpdateDto);
         return ResponseEntity.ok(inventoryResponse);
     }
 }

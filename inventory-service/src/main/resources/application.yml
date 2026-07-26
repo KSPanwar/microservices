@@ -2,7 +2,7 @@ server:
   port: 8082
 spring:
   datasource:
-    url: jdbc:postgresql://inventory-postgres:5432/inventorydb
+    url: jdbc:postgresql://inventory-postgres:5434/inventorydb
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
@@ -12,6 +12,12 @@ spring:
       ddl-auto: update
 
     show-sql: false
+  kafka:
+    bootstrap-servers: kafka:9092
+
+    consumer:
+      group-id: inventory-service
+      auto-offset-reset: earliest
 
 management:
   endpoints:

@@ -52,6 +52,10 @@ public class Order {
         this.status = OrderStatus.COMPLETED;
     }
 
+    public void modifyStatus(OrderStatus orderStatus){
+        this.status = orderStatus;
+    }
+
     public static Order create(
             UUID customerId,
             UUID productId,

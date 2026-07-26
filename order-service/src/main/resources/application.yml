@@ -13,7 +13,13 @@ spring:
   data:
     redis:
       host: redis
-      por: 6379
+      port: 6379
+
+  kafka:
+      bootstrap-servers: kafka:9092
+      consumer:
+        group-id: order-service
+        auto-offset-reset: earliest
 
 logging:
   level:
